@@ -7,7 +7,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.util.UriComponentsBuilder;
 
+import java.net.URI;
 import java.util.List;
 
 @RestController
@@ -21,9 +23,10 @@ public class TaskController {
     }
 
     @PostMapping
-    public ResponseEntity<Task> criar(@RequestBody Task task) {
+    public ResponseEntity<Task> criar(@RequestBody Task task, UriComponentsBuilder uriBuilder) {
         Task criada = taskService.criar(task);
-        return ResponseEntity.ok().body(criada);
+        URI location = uriBuilder.path("/tasks/{id}").buildAndExpand(criada.getId()).toUri();
+        return ResponseEntity.created(location).body(criada);
     }
 
     @GetMapping
