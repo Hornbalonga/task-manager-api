@@ -128,10 +128,3 @@ src/main/java/com/pedro/taskmanager
   ├─ repository   -> acesso ao banco
   └─ model        -> entidades e enums
 ```
-
-## Próximos passos sugeridos
-
-- Adicionar DTOs e validação com `@Valid`
-- Padronizar tratamento de erros com `@RestControllerAdvice`
-- Adicionar testes de integração para os endpoints
-- Gerar documentação com Swagger/OpenAPI
